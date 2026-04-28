@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# ClipFactory pre-push hook
+set -e
+echo "[pre-push] Running pytest before push..."
+REPO_DIR="$(git rev-parse --show-toplevel)"
+PY="$REPO_DIR/.venv/Scripts/python.exe"
+if [ ! -x "$PY" ]; then PY="$REPO_DIR/.venv/bin/python"; fi
+if [ ! -x "$PY" ]; then PY="python"; fi
+PYTHONPATH="$REPO_DIR/src" "$PY" -m pytest -q "$REPO_DIR/tests"
+status=$?
+if [ $status -ne 0 ]; then
+    echo "[pre-push] Tests failed - aborting push."
+    exit 1
+fi
+echo "[pre-push] Tests passed."
+exit 0

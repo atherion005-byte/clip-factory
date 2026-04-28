@@ -1,0 +1,13 @@
+container:
+  image: python:3.11-slim
+
+env:
+  PYTHONPATH: src
+
+test_task:
+  install_script:
+    - apt-get update && apt-get install -y ffmpeg
+    - pip install -r requirements.txt
+    - pip install pytest
+  test_script:
+    - pytest -q
