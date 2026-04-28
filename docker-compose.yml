@@ -1,0 +1,15 @@
+services:
+  clipfactory:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./outputs:/app/outputs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - OLLAMA_URL=http://host.docker.internal:11434/api/generate
+      - PIXABAY_API_KEY=${PIXABAY_API_KEY:-}
+
+  # Ollama is usually run locally on the host for GPU access, 
+  # but can be added here if CPU-only or using a specific image.
